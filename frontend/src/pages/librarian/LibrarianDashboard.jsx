@@ -244,7 +244,7 @@ export default function LibrarianDashboard() {
                             style={{
                               width: '38px',
                               height: '50px',
-                              background: '#1e293b',
+                              background: 'var(--walnut-dark)',
                               borderRadius: '4px',
                               display: 'flex',
                               alignItems: 'center',

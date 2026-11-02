@@ -27,7 +27,7 @@ export default function LibraryWrapped() {
       const canvas = await html2canvas(storyCardRef.current, {
         scale: 2,
         useCORS: true,
-        backgroundColor: '#0f172a',
+        backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--walnut-dark').trim(),
       });
       const dataUrl = canvas.toDataURL('image/png');
       const link = document.createElement('a');

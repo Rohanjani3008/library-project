@@ -18,7 +18,15 @@ import LibrarianSidebar from '../../components/LibrarianSidebar';
 import { useToast } from '../../context/ToastContext';
 import api from '../../api/client';
 
-const PIE_COLORS = ['#38bdf8', '#818cf8', '#c084fc', '#34d399', '#fbbf24', '#f87171'];
+// Chart colors: Sage, Walnut, Amber and their light/dark shades via theme CSS variables
+const PIE_COLORS = [
+  'var(--chart-sage)',
+  'var(--chart-walnut)',
+  'var(--chart-amber)',
+  'var(--chart-sage-light)',
+  'var(--chart-walnut-light)',
+  'var(--chart-amber-light)',
+];
 
 export default function AdminAnalytics() {
   const { showToast } = useToast();
@@ -127,7 +135,7 @@ export default function AdminAnalytics() {
             <div className="analytics-metric-card">
               <div className="metric-header">
                 <span className="metric-title">Active Members</span>
-                <span className="metric-bubble" style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8' }}>STU</span>
+                <span className="metric-bubble" style={{ background: 'var(--sage-subtle)', color: 'var(--sage-light)' }}>STU</span>
               </div>
               <div className="metric-value">{overview.active_members || 0}</div>
               <div className="metric-sub">Enrolled Students &amp; Faculty</div>
@@ -136,7 +144,7 @@ export default function AdminAnalytics() {
             <div className="analytics-metric-card">
               <div className="metric-header">
                 <span className="metric-title">Issued Today</span>
-                <span className="metric-bubble" style={{ background: 'rgba(52, 211, 153, 0.15)', color: '#34d399' }}>TOD</span>
+                <span className="metric-bubble" style={{ background: 'var(--sage-subtle)', color: 'var(--sage)' }}>TOD</span>
               </div>
               <div className="metric-value">{overview.books_issued_today || 0}</div>
               <div className="metric-sub">Desk Checkouts Today</div>
@@ -145,7 +153,7 @@ export default function AdminAnalytics() {
             <div className="analytics-metric-card">
               <div className="metric-header">
                 <span className="metric-title">Overdue Checkouts</span>
-                <span className="metric-bubble" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171' }}>OVD</span>
+                <span className="metric-bubble" style={{ background: 'var(--rose-subtle)', color: 'var(--accent-rose)' }}>OVD</span>
               </div>
               <div className="metric-value" style={{ color: 'var(--accent-crimson)' }}>
                 {overview.overdue_count || 0}
@@ -156,7 +164,7 @@ export default function AdminAnalytics() {
             <div className="analytics-metric-card">
               <div className="metric-header">
                 <span className="metric-title">Fine Collected</span>
-                <span className="metric-bubble" style={{ background: 'rgba(251, 191, 36, 0.15)', color: '#fbbf24' }}>INR</span>
+                <span className="metric-bubble" style={{ background: 'var(--amber-subtle)', color: 'var(--amber)' }}>INR</span>
               </div>
               <div className="metric-value" style={{ color: 'var(--accent-amber)' }}>
                 Rs {overview.fine_collected || 0}
@@ -192,9 +200,9 @@ export default function AdminAnalytics() {
                         <Line
                           type="monotone"
                           dataKey="issues"
-                          stroke="#38bdf8"
+                          stroke="var(--amber)"
                           strokeWidth={3}
-                          dot={{ fill: '#38bdf8', r: 5 }}
+                          dot={{ fill: 'var(--amber)', r: 5 }}
                           activeDot={{ r: 7 }}
                         />
                       </LineChart>
@@ -217,7 +225,7 @@ export default function AdminAnalytics() {
                             color: 'var(--text-main)',
                           }}
                         />
-                        <Bar dataKey="count" fill="#818cf8" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="count" fill="var(--sage)" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

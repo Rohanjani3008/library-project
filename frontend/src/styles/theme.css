@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Campus Smart Library & Learning Platform - Design System Theme
+   60-30-10 Rule:
+     - 60% Sage Green: Page and section backgrounds
+     - 30% Walnut Brown: Cards, navbar, sidebar, modals, footer, table headers (cream text)
+     - 10% Amber: Primary buttons, active tabs/menu, badges, progress, highlights, focus ring
+   ========================================================================== */
+
+:root {
+  /* Core Theme Palette */
+  --sage: #87A96B;
+  --sage-light: #A5C48C;
+  --sage-dark: #587440;
+  --sage-subtle: rgba(135, 169, 107, 0.22);
+  --sage-bg: #87A96B;
+
+  --walnut: #5A3E2B;
+  --walnut-light: #7B573E;
+  --walnut-dark: #3D291C;
+  --walnut-card: #5A3E2B;
+  --walnut-hover: #6B4B35;
+  --walnut-subtle: rgba(90, 62, 43, 0.25);
+
+  --amber: #D5851F;
+  --amber-light: #E79F3F;
+  --amber-dark: #AC660F;
+  --amber-subtle: rgba(213, 133, 31, 0.18);
+  --amber-glow: rgba(213, 133, 31, 0.35);
+
+  --cream: #FBF6EC;
+  --cream-soft: #F4EBD8;
+  --cream-muted: #DFD3BE;
+  --cream-dim: #C5B69D;
+
+  /* Chart Colors (Sage, Walnut, Amber and their light/dark shades) */
+  --chart-sage: #87A96B;
+  --chart-sage-light: #A5C48C;
+  --chart-walnut: #5A3E2B;
+  --chart-walnut-light: #7B573E;
+  --chart-amber: #D5851F;
+  --chart-amber-light: #E79F3F;
+  --chart-amber-dark: #AC660F;
+
+  /* Semantic UI Tokens (Light/Default) */
+  --bg-primary: #87A96B;
+  --bg-secondary: #74935A;
+  --bg-surface: #5A3E2B;
+  --bg-surface-hover: #6B4B35;
+  --bg-card: #5A3E2B;
+  --bg-input: #FBF6EC;
+  --text-input: #3D291C;
+  --border-input: #5A3E2B;
+
+  --border-subtle: rgba(251, 246, 236, 0.18);
+  --border-highlight: #D5851F;
+
+  --primary: #D5851F;
+  --primary-hover: #AC660F;
+  --primary-light: #E79F3F;
+  --primary-glow: rgba(213, 133, 31, 0.35);
+
+  --accent-cyan: #A5C48C;
+  --accent-emerald: #87A96B;
+  --accent-amber: #D5851F;
+  --accent-rose: #C85A48;
+  --accent-crimson: #C85A48;
+  --rose-subtle: rgba(200, 90, 72, 0.2);
+
+  --modal-overlay: rgba(30, 20, 14, 0.8);
+  --overlay-subtle: rgba(0, 0, 0, 0.25);
+  --overlay-medium: rgba(0, 0, 0, 0.4);
+  --overlay-dark: rgba(0, 0, 0, 0.45);
+
+  --text-main: #FBF6EC;
+  --text-muted: #E2D6C0;
+  --text-dim: #C5B69D;
+
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 2px 4px rgba(45, 30, 20, 0.25);
+  --shadow-md: 0 4px 14px rgba(45, 30, 20, 0.35);
+  --shadow-lg: 0 12px 30px rgba(45, 30, 20, 0.45);
+  --shadow-glow: 0 0 25px rgba(213, 133, 31, 0.35);
+}
+
+/* Dark Theme: Deep dark green background (about #1F2A1A), darker walnut cards, same amber */
+[data-theme="dark"] {
+  --bg-primary: #1F2A1A;
+  --bg-secondary: #162013;
+  --bg-surface: #3D291C;
+  --bg-surface-hover: #4B3323;
+  --bg-card: #3D291C;
+  --bg-input: #2C1D14;
+  --text-input: #FBF6EC;
+  --border-input: #5A3E2B;
+
+  --walnut: #3D291C;
+  --walnut-card: #3D291C;
+  --walnut-light: #5A3E2B;
+  --walnut-dark: #271A10;
+
+  --border-subtle: rgba(251, 246, 236, 0.12);
+  --border-highlight: #D5851F;
+
+  --text-main: #FBF6EC;
+  --text-muted: #D9CBB3;
+  --text-dim: #B4A48B;
+}
+
+[data-theme="light"] {
+  --bg-primary: #87A96B;
+  --bg-secondary: #74935A;
+  --bg-surface: #5A3E2B;
+  --bg-surface-hover: #6B4B35;
+  --bg-card: #5A3E2B;
+  --bg-input: #FBF6EC;
+  --text-input: #3D291C;
+  --border-input: #5A3E2B;
+  --walnut: #5A3E2B;
+  --walnut-card: #5A3E2B;
+}

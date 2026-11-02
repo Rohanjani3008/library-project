@@ -71,7 +71,7 @@ export default function GamificationPage() {
           </div>
 
           <div className="streak-card">
-            <div className="streak-icon-wrap" style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8' }}>
+            <div className="streak-icon-wrap" style={{ background: 'var(--sage-subtle)', color: 'var(--sage-light)' }}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <circle cx="12" cy="8" r="7"/>
                 <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
@@ -84,7 +84,7 @@ export default function GamificationPage() {
           </div>
 
           <div className="streak-card">
-            <div className="streak-icon-wrap" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
+            <div className="streak-icon-wrap" style={{ background: 'var(--amber-subtle)', color: 'var(--amber)' }}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
               </svg>

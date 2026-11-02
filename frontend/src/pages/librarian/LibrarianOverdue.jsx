@@ -63,7 +63,7 @@ export default function LibrarianOverdue() {
                 <span className="quota-number">{overdues.length}</span>
                 <span className="quota-text">Overdue Checkouts</span>
               </div>
-              <div className="loan-quota-pill" style={{ borderColor: 'rgba(239, 68, 68, 0.4)' }}>
+              <div className="loan-quota-pill" style={{ borderColor: 'var(--accent-rose)' }}>
                 <span className="quota-number fine-val">Rs {totalOverdueFines}</span>
                 <span className="quota-text">Pending Fines</span>
               </div>

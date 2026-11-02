@@ -176,13 +176,19 @@ export default function StudentDashboard() {
               </p>
             </div>
 
-            <div className="streak-badge-pill">
-              <span className="streak-fire-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-                </svg>
-              </span>
-              <span className="streak-text">{readingStreak} Day Streak</span>
+            <div className="hero-top-actions">
+              <Link to="/student/mood" className="btn btn-sm btn-outline mood-trigger-btn">
+                Change Mood
+              </Link>
+
+              <div className="streak-badge-pill">
+                <span className="streak-fire-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                  </svg>
+                </span>
+                <span className="streak-text">{readingStreak} Day Streak</span>
+              </div>
             </div>
           </div>
 
@@ -203,6 +209,22 @@ export default function StudentDashboard() {
               <span className="meta-label">Digital ID:</span>
               <Link to="/student/card" className="meta-value link-accent">
                 View Card QR &rarr;
+              </Link>
+            </div>
+          </div>
+
+          {/* Quick Mood Queue Bar */}
+          <div className="mood-quick-bar">
+            <div className="mood-quick-info">
+              <span className="mood-indicator-dot"></span>
+              <span><strong>Study Vibe:</strong> Auto-queue tailored lectures, audio &amp; books</span>
+            </div>
+            <div className="mood-quick-links">
+              <Link to="/student/mood" className="btn btn-sm btn-primary">
+                Change Mood
+              </Link>
+              <Link to="/student/mood/queue" className="btn btn-sm btn-outline">
+                Open Queue &rarr;
               </Link>
             </div>
           </div>

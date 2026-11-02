@@ -2849,3 +2849,680 @@ select.form-control option, select.form-input option {
     padding: 26px;
   }
 }
+
+/* ==========================================================================
+   Mood-Based Auto Queue & 3D Mood Cards
+   ========================================================================== */
+
+/* ── Student Dashboard: Quick Mood Bar ── */
+.hero-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mood-trigger-btn {
+  border-color: var(--amber);
+  color: var(--text-primary);
+  font-weight: 600;
+  background: rgba(213, 133, 31, 0.1);
+  transition: all 0.2s ease;
+}
+.mood-trigger-btn:hover {
+  background: var(--amber);
+  color: #fff;
+  box-shadow: 0 4px 12px var(--amber-glow);
+  transform: translateY(-2px);
+}
+.mood-quick-bar {
+  margin-top: 18px;
+  padding: 12px 18px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.mood-quick-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+.mood-indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+  display: inline-block;
+  animation: pulseDot 2s infinite ease-in-out;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+.mood-quick-links {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ── Mood Picker: Screen & Header ── */
+.mood-picker-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+.mood-picker-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 36px;
+}
+.mood-tag-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(213, 133, 31, 0.15);
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  border: 1px solid rgba(213, 133, 31, 0.3);
+}
+.mood-picker-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+.mood-picker-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── 3D Mood Cards Grid ── */
+.mood-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  perspective: 1200px;
+}
+
+/* ── 3D Card Structure & Hover Transforms ── */
+.mood-3d-card {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  padding: 26px 22px;
+  cursor: pointer;
+  outline: none;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+.mood-3d-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--card-accent, var(--amber));
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  transition: height 0.25s ease;
+}
+.mood-3d-card:hover,
+.mood-3d-card:focus-visible {
+  transform: perspective(1200px) translateY(-10px) rotateX(4deg) rotateY(-3deg) scale3d(1.02, 1.02, 1.02);
+  border-color: var(--card-accent, var(--amber));
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22), 0 0 20px var(--amber-glow);
+}
+.mood-3d-card:hover::before,
+.mood-3d-card:focus-visible::before {
+  height: 6px;
+}
+.mood-3d-card.loading-selection {
+  opacity: 0.7;
+  pointer-events: none;
+  transform: scale(0.98);
+}
+
+.mood-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.mood-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  transition: transform 0.3s ease;
+}
+.mood-3d-card:hover .mood-icon-wrapper {
+  transform: scale(1.1) translateZ(20px);
+}
+.mood-card-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.mood-card-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 22px;
+  flex: 1;
+}
+.mood-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+}
+.mood-action-btn {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.mood-3d-card:hover .mood-action-btn {
+  color: var(--amber-light);
+  transform: translateX(4px);
+}
+.mood-skip-row {
+  text-align: center;
+  margin-top: 36px;
+}
+.mood-skip-btn {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+.mood-skip-btn:hover {
+  color: var(--amber);
+}
+
+/* ── Mood Queue Page Layout ── */
+.mood-queue-page {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+.mood-queue-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.mood-queue-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mood-pill-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mood-queue-heading {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+.mood-queue-sub {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.mood-queue-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ── 2-Column Responsive Grid ── */
+.mood-queue-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Main Media Card ── */
+.mood-player-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+.mood-player-container {
+  background: #000;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Video 16:9 responsive wrapper */
+.mood-video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #000;
+}
+.mood-video-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Audio Player Card */
+.mood-audio-wrapper {
+  width: 100%;
+  padding: 44px 28px;
+  background: linear-gradient(145deg, var(--walnut-dark), #1A1F16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.mood-audio-art {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(213, 133, 31, 0.15);
+  border: 2px solid var(--amber);
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  box-shadow: 0 0 25px var(--amber-glow);
+  animation: audioPulse 3s infinite ease-in-out;
+}
+@keyframes audioPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.mood-audio-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  max-width: 500px;
+}
+.mood-audio-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin-bottom: 24px;
+}
+.mood-native-audio {
+  width: 100%;
+  max-width: 480px;
+  filter: invert(0.9) hue-rotate(180deg);
+  border-radius: var(--radius-full);
+}
+
+/* E-Book / Notes Card */
+.mood-doc-wrapper {
+  width: 100%;
+  padding: 40px 28px;
+  background: var(--bg-card);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mood-doc-icon {
+  color: var(--amber);
+  margin-bottom: 14px;
+}
+.type-chip {
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(135, 169, 107, 0.2);
+  color: var(--sage-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.mood-doc-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  max-width: 600px;
+}
+.mood-doc-subject {
+  font-size: 0.95rem;
+  color: var(--amber);
+  margin-bottom: 14px;
+}
+.mood-doc-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.mood-doc-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Physical Book Card */
+.mood-book-wrapper {
+  width: 100%;
+  padding: 36px 28px;
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.mood-book-badge {
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(213, 133, 31, 0.15);
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.mood-book-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  max-width: 600px;
+}
+.mood-book-author {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.mood-book-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.mood-book-meta-box {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.meta-pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+}
+.mood-book-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Player Meta & Controls */
+.mood-player-meta {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  flex-wrap: wrap;
+}
+.meta-info-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 550px;
+}
+.queue-type-indicator {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.05em;
+}
+.meta-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+.meta-author {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.queue-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.queue-counter {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 60px;
+  text-align: center;
+}
+
+/* ── Up Next Sidebar ── */
+.mood-upnext-panel {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  max-height: 640px;
+}
+.upnext-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 12px;
+}
+.upnext-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+.upnext-count {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+.upnext-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.upnext-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(0, 0, 0, 0.08);
+}
+.upnext-item:hover,
+.upnext-item:focus-visible {
+  background: rgba(213, 133, 31, 0.1);
+  border-color: rgba(213, 133, 31, 0.3);
+}
+.upnext-item.active {
+  background: rgba(213, 133, 31, 0.18);
+  border-color: var(--amber);
+  box-shadow: 0 0 12px var(--amber-glow);
+}
+.upnext-item.passed {
+  opacity: 0.6;
+}
+.upnext-thumb-box {
+  width: 58px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upnext-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.upnext-thumb-fallback {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.upnext-now-playing-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--amber);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+.upnext-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.upnext-type-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+.upnext-item-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.upnext-item-sub {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Mobile Responsiveness ── */
+@media (max-width: 900px) {
+  .mood-queue-grid {
+    grid-template-columns: 1fr;
+  }
+  .mood-upnext-panel {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mood-picker-title {
+    font-size: 1.7rem;
+  }
+  .mood-queue-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mood-queue-actions {
+    width: 100%;
+  }
+  .mood-queue-actions .btn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+  }
+  .mood-player-meta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .queue-nav-controls {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .mood-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

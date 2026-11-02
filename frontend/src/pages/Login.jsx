@@ -35,7 +35,8 @@ export default function Login() {
       } else if (result.user.role === 'librarian') {
         navigate('/librarian', { replace: true });
       } else {
-        navigate('/student', { replace: true });
+        // Direct students to the mood selector after login
+        navigate('/student/mood', { replace: true });
       }
     } else {
       setError(result.error);

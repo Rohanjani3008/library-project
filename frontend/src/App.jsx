@@ -18,6 +18,8 @@ import VideoLecture from './pages/student/VideoLecture';
 import CommunityPage from './pages/student/CommunityPage';
 import GamificationPage from './pages/student/GamificationPage';
 import LibraryWrapped from './pages/student/LibraryWrapped';
+import MoodPicker from './pages/student/MoodPicker';
+import MoodQueue from './pages/student/MoodQueue';
 
 // Librarian Pages
 import LibrarianDashboard from './pages/librarian/LibrarianDashboard';
@@ -109,6 +111,22 @@ function App() {
                   element={
                     <ProtectedRoute allowedRoles={['student']}>
                       <LibraryWrapped />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/student/mood"
+                  element={
+                    <ProtectedRoute allowedRoles={['student']}>
+                      <MoodPicker />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/student/mood/queue"
+                  element={
+                    <ProtectedRoute allowedRoles={['student']}>
+                      <MoodQueue />
                     </ProtectedRoute>
                   }
                 />

@@ -41,6 +41,7 @@ class BookSerializer(serializers.ModelSerializer):
             'cover_image',
             'publisher',
             'year',
+            'moods',
             'created_at',
         ]
 

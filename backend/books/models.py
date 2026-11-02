@@ -28,6 +28,7 @@ class Book(models.Model):
     cover_image = models.ImageField(upload_to='book_covers/', blank=True, null=True)
     publisher = models.CharField(max_length=150, blank=True)
     year = models.PositiveIntegerField(null=True, blank=True)
+    moods = models.ManyToManyField('moods.Mood', blank=True, related_name='books')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

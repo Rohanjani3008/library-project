@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'community',
     'gamification',
     'analytics',
+    'moods',
 ]
 
 MIDDLEWARE = [

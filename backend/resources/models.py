@@ -15,6 +15,7 @@ class Resource(models.Model):
         ('video', 'Video Lecture'),
         ('notes', 'Lecture Notes / PDF'),
         ('image', 'Diagram / Infographic'),
+        ('audio', 'Royalty-Free Audio'),
     )
 
     title = models.CharField(max_length=200)
@@ -23,7 +24,9 @@ class Resource(models.Model):
     subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name='resources')
     file_url = models.FileField(upload_to='resources/', blank=True, null=True)
     video_url = models.URLField(blank=True, null=True)
+    audio_url = models.URLField(blank=True, null=True)
     thumbnail = models.ImageField(upload_to='resource_thumbnails/', blank=True, null=True)
+    moods = models.ManyToManyField('moods.Mood', blank=True, related_name='resources')
     uploaded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,

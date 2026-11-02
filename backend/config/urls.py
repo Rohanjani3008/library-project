@@ -31,6 +31,7 @@ urlpatterns = [
     path('api/gamification/', include('gamification.urls')),
     path('api/wrapped/', library_wrapped, name='library-wrapped-top'),
     path('api/analytics/', include('analytics.urls')),
+    path('api/moods/', include('moods.urls')),
 ]
 
 if settings.DEBUG:

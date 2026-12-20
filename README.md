@@ -197,3 +197,35 @@ Viva mein examiners aksar project architecture, data flow aur design choices ke 
 ### 4. Gamification & Signals
 - Points aur badges automated **Django Signals** (`post_save`) se update hote hain. Example: Jab `Issue` status `returned` hota hai time par, signal student ko +15 points deta hai. Jab `VideoProgress` 100% complete hota hai, +20 points milte hain. Agar points ya streaks threshold cross karte hain, corresponding `Badge` record auto-create ho jata hai.
 - **Certificate Generation**: ReportLab library se dynamic PDF canvas generate hota hai jisme student ka verified name, course, aur subject completion watermark print hota hai.
+
+---
+
+## Run the project
+
+### First-Time Setup
+
+1. **Backend**:
+   ```bash
+   cd backend
+   python -m venv venv
+   .\venv\Scripts\activate
+   pip install -r requirements.txt
+   python manage.py migrate
+   ```
+
+2. **Frontend**:
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+### Start Both Servers
+
+- Double-click `start-all.bat` in the project root.
+- Frontend URL: `http://localhost:5173`
+- Backend health check URL: `http://localhost:8000/api/health/`
+
+### Stop the Servers
+
+- Press `Ctrl+C` in both opened command prompt windows.
+
